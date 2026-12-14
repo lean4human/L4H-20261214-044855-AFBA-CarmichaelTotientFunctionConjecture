@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "0e7488521110ce763c2f99ac0efd155b29adf4cef1d9e4f45d4460c688c7c63d",
-      "source": {
-        "revision": "431f1c2280d634be049b852f94e138f7c9234516",
-        "path": "README.md",
-        "sha256": "8ea7801f103519f4a5e30da6a81014088c3be29c2a2bf688a7f94a09f643853c",
-        "authors": [
-          "Robert D. Carmichael"
-        ],
-        "locator": "Note on Euler’s phi-function (1922), printed p. 109, Theorem I and the following paragraph.",
-        "prior_credit": "Robert D. Carmichael published the statement as Proposition I in 1907. In 1922 he explained that his earlier proof was inadequate and explicitly left the statement as a conjecture."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $n$, does the equation $\\varphi(x)=n$ have either no positive integer solutions or at least two distinct positive integer solutions?",
@@ -35,7 +23,43 @@
           "title": "Carmichael 欧拉函数猜想",
           "value": "把欧拉函数的某个值能否恰有一个正整数原像固定为可检验的形式命题。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Nat.totient 0 = 0，且正输入的欧拉函数值严格为正，所以 m 等于零无法满足同值条件。值为 1 时，1 和 2 都是正原像。一个全无正原像的正值直接满足原文的无解分支。",
+        "correspondence": {
+          "conclusion": "正面目标是每个正输入都存在一个不同的同值输入。否定目标给出某个正输入，其余正输入都取不同的值，因而该输入产生一个恰有一个正原像的值。",
+          "correspondence": "题面按输出量化。给定正输入 n，把题面的取值定为 Nat.totient n。该值已有原像，从两个不同原像中选一个异于 n 的。反过来，任一正值要么无原像，要么可从任一已有原像出发，用 Lean 的见证添一个不同原像。",
+          "definitions": "两种题面均用正整数区间 1 到 x 上与 x 互素的整数个数定义欧拉函数。Nat.totient 的定义改在 0 到 x−1 计数。x 大于 1 时，两区间相差的 0 和 x 均与 x 不互素。x 等于 1 时，两边均计一个。Mathlib 的 Nat.filter_coprime_Ico_eq_totient 取起点 1 也给出相同计数。",
+          "hypotheses": "题面固定任意正输出值，方程的未知量也取正整数。Lean 固定任意自然数原像 n，以 0 < n 排除零，并随后为每个这样的 n 选择 m。由同值等式及 Nat.totient_pos，m 自动为正。",
+          "reviewer": "site-review-QBebvIhgtDvhUdWnWe2JP9KNbDR_XrqKM0Xbj18elTg",
+          "scope": "两种题面和 Lean 目标均覆盖所有正整数，无奇偶性条件、整除条件或上界。Carmichael 的必要条件与 Ford 的下界只覆盖部分情形，固定上游的全称声明留有 sorry。",
+          "source_statement": "1922 年《美国数学会通报》28 卷第 3 期，印本第 109 页定理 I 问题的实质是每个值的正整数原像数为零或至少为二。作者在下一段明确将该命题保留为猜想。"
+        },
+        "dependencies": "Target.lean 导入 Mathlib，并使用 Nat.totient、自然数全称与存在量词、不等式和等式。固定 Mathlib 源码提供计数定义与零值、正值和区间计数事实。来源审核对照冻结字节和数学含义，题仓固定提交上的 elaboration 与证明验收由正式 CI 及同次产物确认。",
+        "domains": "题面 n 是正整数输出，x 是正整数原像，k 只在欧拉函数定义的局部计数中取整数。Lean 的 n 和 m 都是自然数原像。外层为严格隐式全称量词，仍遍历每个 n。其输出值已由 Nat.totient n 决定。",
+        "evidence": {
+          "audit_sha256": "95676b9390e6da4f6e9b1727dffee96f9bf5f54606ab1d7f13aa50a414d3459a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8cfe3de2140745a4a00bb503898a6fca24c53674115f7b3378d94b46de19a1ea"
+        },
+        "nonvacuity": "存在正输入，例如 n = 1，Lean 的前提确实成立且需要见证 m = 2。对非空原像集的全部输入都要求另一个原像，单元素原像集会使该要求失败。",
+        "preparer": "site-publication-431f1c2280d634be049b852f94e138f7c9234516",
+        "reviewer": "site-review-QBebvIhgtDvhUdWnWe2JP9KNbDR_XrqKM0Xbj18elTg",
+        "source_sha256": "8ea7801f103519f4a5e30da6a81014088c3be29c2a2bf688a7f94a09f643853c",
+        "target_digest": "0e7488521110ce763c2f99ac0efd155b29adf4cef1d9e4f45d4460c688c7c63d"
+      },
+      "source": {
+        "authors": [
+          "Robert D. Carmichael"
+        ],
+        "locator": "Note on Euler’s phi-function (1922), printed p. 109, Theorem I and the following paragraph.",
+        "path": "README.md",
+        "prior_credit": "Robert D. Carmichael published the statement as Proposition I in 1907. In 1922 he explained that his earlier proof was inadequate and explicitly left the statement as a conjecture.",
+        "revision": "431f1c2280d634be049b852f94e138f7c9234516",
+        "sha256": "8ea7801f103519f4a5e30da6a81014088c3be29c2a2bf688a7f94a09f643853c"
+      },
+      "state": "ready",
+      "target_digest": "0e7488521110ce763c2f99ac0efd155b29adf4cef1d9e4f45d4460c688c7c63d"
     }
   }
 }

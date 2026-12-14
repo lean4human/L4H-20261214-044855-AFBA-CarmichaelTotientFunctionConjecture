@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zero input has totient zero and is excluded by the Lean guard. A witness for a positive input cannot be zero. At value one, the distinct inputs one and two satisfy the second branch.",
+      "clause": "en-statement",
+      "conclusion": "Apply the English assertion to the value of a given positive input. Since that input already solves the equation, one of any two distinct solutions differs from it. Conversely, choose an input for any nonempty positive fiber and use Lean’s witness to give two distinct solutions. An empty fiber satisfies the first branch directly.",
+      "definitions": "A solution x of the equation is a positive preimage under Euler’s totient function. The Lean equality puts m and n in the same fiber of Nat.totient.",
+      "dependencies": "Nat.totient_pos and Nat.totient_zero connect the textual positive domain to natural numbers. The equivalence uses the two directions of totient equality and the elementary distinction between empty and inhabited fibers.",
+      "hypotheses": "The English sentence requires positive values and positive solutions. Lean assumes 0 < n. Its common totient is positive, so an equal totient forces the natural number m to be positive as well.",
+      "nonvacuity": "The universal requirement applies to actual fibers such as the fiber over one. If a positive fiber were a singleton, its only input would satisfy the guard and could have no different equal-totient witness.",
+      "quantifiers": "The English sentence quantifies over every positive output value. Lean quantifies over every positive input n and places the existential witness m inside that quantifier, so the witness can depend on n.",
+      "scope_and_credit": "Carmichael’s 1922 Theorem I makes the unrestricted assertion, while the next paragraph calls it a conjecture. Proof of the Lean target would settle that assertion affirmatively. Proof of its negation would settle it by a positive singleton fiber.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At x equal to one, the two intervals contain zero and one respectively, both coprime to one. At x equal to zero, the Lean count is zero and only supports the boundary reasoning for the ambient natural domain.",
+      "clause": "en-assumptions",
+      "conclusion": "The equation Nat.totient m = Nat.totient n is equality of the two coprime counts defined in English. Coupled with distinctness in the target, it says exactly that the two different inputs solve the same equation.",
+      "definitions": "Mathlib defines Nat.totient by counting natural numbers below the input that are coprime to it. For x greater than one, exchanging the endpoint zero for x preserves the count, since gcd of x with either endpoint is x.",
+      "dependencies": "Nat.totient_eq_card_coprime exposes the definition. Nat.filter_coprime_Ico_eq_totient at starting point one yields the stated interval count, using the symmetric meaning of coprimality.",
+      "hypotheses": "Positivity is part of the textual domain for x. The conditions on k determine membership in the counted set and impose no additional parity or coprimality hypothesis on the two preimages.",
+      "nonvacuity": "For every positive x the textual count includes k equal to one. The count is therefore positive, so taking the same value at m forbids a zero witness.",
+      "quantifiers": "The definition applies to each positive input x and counts only the integer k in the stated finite interval. In the Lean equality, the definition applies separately to m and n.",
+      "scope_and_credit": "The counting clause specifies the Euler function used in Carmichael’s question. It places no upper bound on x, and the interval bound on k belongs solely to the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零输入被 0 < n 排除，零见证也不能同正输入取得相等的值。输出为一时原像一和二满足不同解的要求。无解的值无需构造原像。",
+      "clause": "zh-statement",
+      "conclusion": "任选正原像作 Lean 的 n，原问的至少两个不同解中至少一个异于 n。反过来，任一有正原像的输出值可由 Lean 为这个原像添一个不同解。没有正原像的值符合题面的第一种结果。",
+      "definitions": "方程的正整数解是指定欧拉函数值的正原像。Lean 用 Nat.totient m = Nat.totient n 表示两个自然数取同一欧拉函数值。",
+      "dependencies": "由 Nat.totient_pos 得输入与输出的正性互相等价，再用 Nat.totient_zero 识别零边界。按一个原像或按其函数值组织量词即可在两种陈述间转换。",
+      "hypotheses": "原问要求输出值和方程的解均为正整数。Lean 的蕴含式以 0 < n 限定既有原像，同值等式和欧拉函数的正值性质使存在见证 m 也为正。",
+      "nonvacuity": "正输入一满足 Lean 前提，并可用二作为同值见证。若某个正值只有一个正整数原像，把该原像代入就没有合格的见证，因而足以否证目标。",
+      "quantifiers": "中文的任意正整数 n 是方程右侧的值。Lean 的严格隐式全称变量 n 是一个已取该值的正原像，存在量词在全称量词内，为每个给定原像提供 m。",
+      "scope_and_credit": "中文对应 Carmichael 1922 年印本定理 I 及后一段的猜想，覆盖所有可能取值。正面证明回答原问为是，否证确认存在一个恰有唯一正原像的取值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "x 等于一时，两种计数区间分别包含零或一，二者都与一互素，结果同为一。零处 Lean 定义给出零，中文计数只用于正参数。",
+      "clause": "zh-assumptions",
+      "conclusion": "当 x 分别代入 Lean 的 m 和 n 时，Nat.totient 的等式要求两次合格整数计数相同。再结合 m ≠ n 就得到同一取值的两个不同解。",
+      "definitions": "Nat.totient 在包含零、排除 x 的半开区间 计数互素项，中文使用闭区间从一到 x。x 大于一时差异只在零和 x 两项，二者同 x 的最大公因数均为 x，计数一致。",
+      "dependencies": "Mathlib 的 Nat.filter_coprime_Ico_eq_totient 取起点一可直接得到一至 x 的计数。Nat.Coprime 正是最大公因数等于一，参数方向由最大公因数的对称性连接。",
+      "hypotheses": "对 x 唯一的定义域要求是为正整数。区间和最大公因数条件只筛选 k。它们既不限制原像的奇偶性，也不要求两个原像彼此互素。",
+      "nonvacuity": "每个正 x 都允许 k 取一，因一与任意正整数互素。故每个正原像的函数值为正，Lean 不能用零替代第二个正原像。",
+      "quantifiers": "中文先定一个正整数 x，再计数区间内每个符合条件的整数 k。这个局部计数变量独立于 Lean 目标中要求同值的两个原像。",
+      "scope_and_credit": "这段中文只展开原问所用欧拉函数的标准定义。区间端点针对 k，不能读作原问的有限验证范围，原问的正输入仍不限大小。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8cfe3de2140745a4a00bb503898a6fca24c53674115f7b3378d94b46de19a1ea",
+  "repository": "lean4human/L4H-20261214-044855-AFBA-CarmichaelTotientFunctionConjecture",
+  "reviewer_operation": "site-review-QBebvIhgtDvhUdWnWe2JP9KNbDR_XrqKM0Xbj18elTg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1922 年印本第 109 页定理 I 与随后的对早期证明不足的说明给出所选版本的完整原问，同页脚注明确回引 1907 年印本第 241 页，原页命题 I 给出同一断言。1922 年第 109–110 页后续定理从唯一原像的假设推出整除条件及至少 38 位的原像下界。双语定稿保留了全称正值、正整数解域、无解与至少两个不同解的完整分支。对任一正输入，利用其已取得的正值可由原问选出另一原像。对任一已有原像的正值，Lean 的存在见证可给出第二个正原像。其余值满足无解分支。否定恰由一个具有唯一正原像的值见证。固定 Formal Conjectures 仅完整登记命题，Ford 定理 6 给出有范围的排除结果。当前引文将两版 Carmichael 原文分别用于猜想与早期归属，分类为数论、研究论文、猜想，登记为 open-question。",
+  "source_digest": "8ea7801f103519f4a5e30da6a81014088c3be29c2a2bf688a7f94a09f643853c",
+  "target_id": "proposition"
+}
